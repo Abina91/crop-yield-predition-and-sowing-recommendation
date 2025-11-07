@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            padding: 20px;
+        }
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #2E7D32;
+            margin-bottom: 25px;
+        }
+        .alert {
+            color: red;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .info p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+        .recommendations {
+            margin-top: 15px;
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .btn {
+            margin: 15px 5px 0 0;
+            padding: 10px 22px;
+            background: #2E7D32;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: #1B5E20;
+        }
+        #graph-container {
+            display: none;
+            margin-top: 20px;
+            text-align: center;
+        }
+        img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🌾 Crop Yield Prediction Result</h2>
+
+        {% if alert_message %}
+            <div class="alert">{{ alert_message }}</div>
+        {% endif %}
+
+        <div class="info">
+            <p><b>Crop:</b> {{ crop }}</p>
+            <p><b>District:</b> {{ district }}</p>
+            <p><b>Soil Type:</b> {{ soil }}</p>
+            <p><b>Predicted Production:</b> {{ prediction }} tonnes</p>
+            <p><b>Season:</b> {{ sowing }}</p>
+            <p><b>Model Accuracy:</b> {{ accuracy }}</p>
+        </div>
+
+        {% if recommendations %}
+            <div class="recommendations">
+                <p><b>Recommendations:</b></p>
+                <ul>
+                    {% for rec in recommendations %}
+                        <li>{{ rec }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <button class="btn" id="show-graph-btn">Show Graph</button>
+
+        <!-- ✅ PDF Download Form Integrated -->
+        <form action="{{ url_for('download_pdf') }}" method="POST" style="display:inline;">
+            <input type="hidden" name="crop" value="{{ crop }}">
+            <input type="hidden" name="district" value="{{ district }}">
+            <input type="hidden" name="soil" value="{{ soil }}">
+            <input type="hidden" name="prediction" value="{{ prediction }}">
+            <input type="hidden" name="sowing" value="{{ sowing }}">
+            <input type="hidden" name="accuracy" value="{{ accuracy }}">
+            {% for rec in recommendations %}
+                <input type="hidden" name="recommendations" value="{{ rec }}">
+            {% endfor %}
+            <button type="submit" class="btn btn-success">Download PDF Report</button>
+        </form>
+
+        <a href="/" class="btn">Back</a>
+
+        {% if plot_url %}
+            <div id="graph-container">
+                <img src="data:image/png;base64,{{ plot_url }}" alt="Production Plot">
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        const btn = document.getElementById("show-graph-btn");
+        const graph = document.getElementById("graph-container");
+        btn.addEventListener("click", () => {
+            if (graph.style.display === "none") {
+                graph.style.display = "block";
+                btn.textContent = "Hide Graph";
+            } else {
+                graph.style.display = "none";
+                btn.textContent = "Show Graph";
+            }
+        });
+    </script>
+</body>
+</html>

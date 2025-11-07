@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0f0f0; padding: 30px; }
+        .container { background: #fff; padding: 20px; border-radius: 8px; max-width: 500px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+        h2 { text-align: center; color: #2d6a4f; }
+        label { display: block; margin-top: 10px; }
+        input { width: 100%; padding: 8px; margin-top: 5px; border-radius: 4px; border: 1px solid #ccc; }
+        button { margin-top: 15px; padding: 10px 20px; background: #2d6a4f; color: white; border: none; border-radius: 4px; cursor: pointer; width: 100%; }
+        button:hover { background: #1b4332; }
+        .link { margin-top: 10px; text-align: center; }
+        .link a { color: #2d6a4f; text-decoration: none; }
+        .link a:hover { text-decoration: underline; }
+        .error { color: red; text-align: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Login to Your Account</h2>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <label for="email">Email:</label>
+            <input type="email" name="email" required placeholder="your@email.com">
+
+            <label for="password">Password:</label>
+            <input type="password" name="password" required placeholder="Password">
+
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="link">
+            New user? 
+            <a href="{{ url_for('register_user', next=request.args.get('next', url_for('register_alert'))) }}">
+                Register Here
+            </a>
+        </div>
+    </div>
+</body>
+</html>

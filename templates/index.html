@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crop Prediction & Alerts</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0f0f0; padding: 30px; }
+        .container { background: #fff; padding: 20px; border-radius: 8px; max-width: 700px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+        h2 { text-align: center; color: #2d6a4f; margin-bottom: 20px; }
+        label { display: block; margin-top: 10px; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; border-radius: 4px; border: 1px solid #ccc; }
+        button, .btn-link { 
+            padding: 10px 20px; 
+            background: #2d6a4f; 
+            color: white; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            margin-top: 15px;
+            text-align: center;
+            display: inline-block;
+        }
+        button:hover, .btn-link:hover { background: #1b4332; }
+        .flex-btn { display: flex; justify-content: space-between; gap: 10px; }
+        a { text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🌾 Crop Prediction & Alerts</h2>
+        
+        <form method="POST" action="/predict">
+            <label for="crop">Crop Type:</label>
+            <input type="text" name="crop" required placeholder="Enter crop name">
+
+            <label for="hectare">Area (in Hectares):</label>
+            <input type="number" name="hectare" required min="0.1" step="0.1" placeholder="Enter area in hectares">
+
+            <label for="district">District:</label>
+            <select name="district" required>
+                {% for d in districts %}
+                <option value="{{ d }}">{{ d }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="soil">Soil Type:</label>
+            <select name="soil" required>
+                {% for soil in soil_types %}
+                <option value="{{ soil }}">{{ soil }}</option>
+                {% endfor %}
+            </select>
+
+            <div class="flex-btn">
+                <!-- Predict without registering -->
+                <button type="submit">Predict Yield</button>
+
+                <!-- Register for alerts -->
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('login_user') }}" class="btn-link">Register for Alerts</a>
+                {% else %}
+                    <a href="{{ url_for('login_user', next=url_for('register_alert')) }}" class="btn-link">Register for Alerts</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</body>
+</html>
